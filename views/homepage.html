@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FoodExpress - Discover Delicious Food</title>
+  <link rel="stylesheet" href="/css/foodapps4.css" />  
+  <link rel="stylesheet" href="/css/offers.css"/>  
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> 
+</head>
+<body>
+  <!-- Header -->
+  <header class="main-header">
+  <div class="container header-container">
+
+    <!-- Logo -->
+    <div class="logo-section">
+      <div class="logo-circle">F</div>
+      <span class="brand-text">FoodExpress</span>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="nav-menu" id="navMenu">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#categories" class="nav-link">Categories</a>
+      <a href="#restaurants" class="nav-link">Restaurants</a>
+      <a href="#offers" class="nav-link">Offers</a>
+      <a href="/orders" class="nav-link" id="orders-link" style="display:none;">Orders</a>  
+      <a href="/admin_login" class="nav-link" id="admin-link" style="display:none;">Admin</a>
+    </nav>
+
+    <!-- Right Actions -->
+    <div class="header-actions">
+        <div class="search-wrapper">
+          <input type="text" placeholder="Search food items (e.g., pizza, burger)..." class="search-input" id="search-input">
+          <i class="fas fa-search search-icon" id="search-icon"></i>  <!-- Added ID for JS -->
+        </div>
+        <button id="cart-button" class="cart-button">
+          <i class="fas fa-shopping-cart"></i>
+          <span id="cart-count" class="cart-badge">0</span>
+        </button>
+        <button class="signin-btn" onclick="window.location.href='/logout'">Log Out</button>
+        <!-- Hamburger (now LAST on the right) -->
+        <div class="hamburger" id="hamburger">
+          <i class="fas fa-bars"></i>
+        </div>
+    </div>
+
+  </div>
+  </header>
+
+
+  <!-- Hero Section -->
+  <section class="hero-gradient" id="home">
+    <div class="container hero-container">
+      <div class="hero-text">
+        <h1>Craving something delicious?</h1>
+        <p>
+          Order from your favorite restaurants and get it delivered to your
+          doorstep in minutes.
+        </p>
+        <div class="hero-search">
+          <input
+            type="text"
+            placeholder="Enter your delivery address"
+            class="address-input"
+          />
+          <button class="find-food-btn">Find Food</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="recommendations" class="categories-section" style="display: none;">
+  <h2>Recommended for You</h2>
+  <p class="section-subtitle">AI-powered suggestions based on your cart and preferences!</p>
+  <div id="recommendations-container" class="categories-grid">
+    <!-- No initial content needed; JS will populate -->
+  </div>
+</section>
+
+
+
+  <!-- Categories Section -->
+  <section id="categories" class="categories-section">
+    <h2>Popular Categories</h2>
+    <p class="section-subtitle">
+      Explore a wide variety of delicious food categories
+    </p>
+    <div class="categories-grid">
+      <div class="category-card" onclick="filterByCategory('Pizza')">
+        <div class="category-icon pizza-icon">
+          <i class="fas fa-pizza-slice"></i>
+        </div>
+        <h3>Pizza</h3>
+        <p>56 restaurants</p>
+      </div>
+
+      <div class="category-card" onclick="filterByCategory('Burgers')">
+        <div class="category-icon burger-icon">
+          <i class="fas fa-hamburger"></i>
+        </div>
+        <h3>Burgers</h3>
+        <p>42 restaurants</p>
+      </div>
+
+      <div class="category-card" onclick="filterByCategory('Asian')">
+        <div class="category-icon asian-icon">
+          <i class="fas fa-utensils"></i>
+        </div>
+        <h3>Asian</h3>
+        <p>38 restaurants</p>
+      </div>
+
+      <div class="category-card" onclick="filterByCategory('Desserts')">
+        <div class="category-icon dessert-icon">
+          <i class="fas fa-ice-cream"></i>
+        </div>
+        <h3>Desserts</h3>
+        <p>29 restaurants</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Food Items Section -->
+  <section id="restaurants" class="food-section">
+    <div class="food-header">
+      <h2>Popular Food Items</h2>
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="Pizza">Pizza</button>
+        <button class="filter-btn" data-filter="Burgers">Burgers</button>
+        <button class="filter-btn" data-filter="Asian">Asian</button>
+        <button class="filter-btn" data-filter="Desserts">Desserts</button>
+      </div>
+    </div>
+    <div id="food-items-container" class="food-grid"></div>
+  </section>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="modal">
+    <div class="modal-content">
+      <div class="cart-header">
+        <h2>Your Cart</h2>
+        <button id="close-cart" class="close-btn" aria-label="Close cart">&times;</button>
+      </div>
+      <div id="cart-items" class="cart-items">
+        <div id="empty-cart" class="empty-cart">
+          <i class="fas fa-shopping-cart"></i>
+          <p>Your cart is empty</p>
+          <span>Add some delicious food to get started!</span>
+        </div>
+      </div>
+      <div id="cart-summary" class="cart-summary hidden">
+        <div class="summary-item">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="summary-item">
+          <span>Delivery Fee</span>
+          <span id="delivery-fee">$2.99</span>
+        </div>
+        <div class="summary-item">
+          <span>Tax</span>
+          <span id="cart-tax">$0.00</span>
+        </div>
+        <div class="summary-item total">
+          <span>Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+        <button id="checkout-btn" class="checkout-btn">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkout-modal" class="modal">
+    <div class="modal-content">
+      <div class="cart-header">
+        <h2>Checkout Details</h2>
+        <button id="close-checkout" class="close-btn" aria-label="Close checkout">&times;</button>
+      </div>
+      <form id="checkout-form" action="/process_order" method="POST">
+        <label for="name">Full Name:</label>  <!-- Fixed: 'for' now matches input id -->
+        <input type="text" id="name" name="user_name" required>
+        
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" name="phone" required>
+        
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="pincode">Pincode:</label>
+        <input type="text" id="pincode" name="pincode" required pattern="\d{6}" title="Enter a valid 6-digit pincode">
+        
+        <label for="address">Delivery Address:</label>
+        <textarea id="address" name="address" required placeholder="Enter full address (without pincode)"></textarea>
+        
+        <!-- Added: Hidden inputs for cart data (populate via JS) -->
+        <input type="hidden" name="cart_data" id="cart_data">
+        <input type="hidden" name="subtotal" id="subtotal">
+        <input type="hidden" name="tax" id="tax">
+        <input type="hidden" name="delivery_fee" id="delivery_fee">
+        <input type="hidden" name="total" id="total">
+        
+        <button type="submit" class="checkout-btn">Submit and Pay</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+<div id="payment-modal" class="modal">
+  <div class="modal-content">
+    <div class="cart-header">
+      <h2>Payment Section</h2>
+      <button id="close-payment" class="close-btn" aria-label="Close-payment">&times;</button>
+    </div>
+    
+    <div class="payment-methods">
+      <div class="payment-method" data-method="debit" title="Debit Card">
+        <i class="fas fa-credit-card"></i> Debit Card
+      </div>
+      <div class="payment-method" data-method="credit" title="Credit Card">
+        <i class="fas fa-credit-card"></i> Credit Card
+      </div>
+      <div class="payment-method" data-method="upi" title="UPI">
+        <i class="fas fa-mobile-alt"></i> UPI
+      </div>
+      <div class="payment-method" data-method="netbanking" title="Net Banking">
+        <i class="fas fa-university"></i> Net Banking
+      </div>
+    </div>
+
+    <form id="payment-form" class="payment-details">
+      <!-- Payment inputs dynamically inserted here -->
+    </form>
+    <button id="payment-confirm-btn" class="btn" style="display: none;">Confirm Payment</button>
+
+  </div>
+</div>
+
+<!-- Payment Method Modal -->
+<div id="payment-method-modal" class="modal">
+  <div class="modal-content">
+    <div class="cart-header">
+      <h2 id="payment-method-title" class="payment-title">Payment Method</h2>
+      <button id="close-method" class="close-btn" aria-label="Close">&times;</button>
+    </div>
+
+    <div id="payment-timer" style="display:none;">Time Remaining: 10:00</div>
+
+    <form id="method-form" class="payment-details">
+      <!-- Dynamic inputs appear here -->
+    </form>
+
+    <button id="method-confirm-btn" class="btn">Confirm Payment</button>
+  </div>
+</div>
+
+ <!-- Offers Section -->
+ <div id="offers" class="offers-section">
+  <h2>Exclusive Offers</h2>
+  <p class="section-subtitle">Grab these deals before they're gone!</p>
+  <div class="offers-grid">
+    <div class="offer-card">
+      <img src="https://images.template.net/198432/pizza-day-offer-whatsapp-post-template-edit-online.jpg" alt="Pizza Offer" />
+      <div class="offer-info">
+        <h3>20% Off on Pizza</h3>
+        <p>Enjoy a discount on all pizza varieties. Valid on orders over $15.</p>
+        <button class="offer-btn" onclick="filterByCategory('Pizza')">Order Now</button>
+      </div>
+    </div>
+    <div class="offer-card">
+      <img src="https://1.bp.blogspot.com/_ilXHL_b-fEY/TAagLShLQKI/AAAAAAAAAmI/_IHNv6C5pfI/s1600/dennys-double-cheeseburger.jpg" alt="Burger Offer" />
+      <div class="offer-info">
+        <h3>Buy 1 Burger, Get 1 Free</h3>
+        <p>Select burgers only. Limited time offer at Burger Barn.</p>
+        <button class="offer-btn" onclick="filterByCategory('Burgers')">Order Now</button>
+      </div>
+    </div>
+    <div class="offer-card">
+      <img src="https://www.licious.in/blog/wp-content/uploads/2020/12/Chicken-Tikka-Masala-min.jpg" alt="Asian Offer" />
+      <div class="offer-info">
+        <h3>15% Off Asian Cuisine</h3>
+        <p>Spice up your meal with savings on Asian dishes.</p>
+        <button class="offer-btn" onclick="filterByCategory('Asian')">Order Now</button>
+      </div>
+    </div>
+    <div class = "offer-card">
+      <img src="http://media.longhornsteakhouse.com/en_us/images/product/d-ultimate-brownie-sundae-dpv.jpg" alt="Dessert Offer" />
+      <div class="offer-info">
+        <h3>Dessert Combo Deal</h3>
+        <p>2 desserts for the price of 1. Sweeten your order!</p>
+        <button class="offer-btn" onclick="filterByCategory('Desserts')">Order Now</button>
+      </div>
+    </div>
+  </div>
+ </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-container">
+      <div class="footer-section">
+        <h3>FoodExpress</h3>
+        <p>
+          Order delicious food from your favorite restaurants with quick
+          delivery.
+        </p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#restaurants">Restaurants</a></li>
+          <li><a href="#offers">Offers</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Connect With Us</h4>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2024 FoodExpress. All rights reserved.</div>
+  </footer>
+
+
+  <script>
+  // Toggle Mobile Menu
+  document.getElementById("hamburger").addEventListener("click", () => {
+    document.getElementById("navMenu").classList.toggle("active");
+  });
+  </script>
+  <script src="/js/foodapps5.js"></script>  <!-- Updated: Added /js/ prefix for public folder -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>  <!-- Added: Bootstrap JS for responsiveness -->
+  
+</body>
+</html>

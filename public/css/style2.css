@@ -1,0 +1,165 @@
+/* GLOBAL RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* BACKGROUND */
+body {
+  background: linear-gradient(135deg, #ff7e5f, #feb47b);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ERROR MESSAGE */
+#error-msg {
+  color: red;
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* WHITE CONTAINER BOX */
+.container {
+  background: #fff;
+  width: 100%;
+  max-width: 400px;
+  padding: 30px 25px;
+  border-radius: 15px;
+  box-shadow: 0px 6px 25px rgba(0, 0, 0, 0.2);
+  margin: 20px auto;
+}
+
+/* LOGO SECTION */
+.logo-section {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.logo-circle {
+  width: 60px;
+  height: 60px;
+  background: #ee5a24;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 28px;
+  font-weight: bold;
+  margin: auto;
+}
+
+.brand-text {
+  color: #ee5a24;
+  font-size: 26px;
+  font-weight: bold;
+  display: block;
+  margin-top: 10px;
+}
+
+/* TITLE */
+.form-title {
+  text-align: center;
+  font-size: 24px;
+  color: #ee5a24;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+/* INPUT GROUP FIXED */
+.input-group {
+  position: relative;
+  margin: 18px 0;
+  width: 100%;
+}
+
+.input-group i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ee5a24;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 45px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+}
+
+.input-group input:focus {
+  border-color: #ee5a24;
+}
+
+/* BUTTON */
+.btn {
+  width: 100%;
+  background: #ee5a24;
+  border: none;
+  padding: 12px;
+  color: white;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.btn:hover {
+  background: #d94a17;
+}
+
+/* OR LINE */
+.or {
+  text-align: center;
+  margin: 18px 0;
+  color: #444;
+}
+
+/* SOCIAL ICONS */
+.icons {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.icons i {
+  font-size: 24px;
+  margin: 0 12px;
+  cursor: pointer;
+  color: #ee5a24;
+}
+
+/* LINKS */
+.links {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.links button {
+  background: transparent;
+  border: 1px solid #ee5a24;
+  padding: 8px 20px;
+  color: #ee5a24;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* RECOVER PASSWORD */
+.recover a {
+  float: right;
+  font-size: 14px;
+  color: #ee5a24;
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+
+.recover a:hover {
+  text-decoration: underline;
+}

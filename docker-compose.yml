@@ -1,0 +1,25 @@
+services:
+  app:
+    build: .
+    container_name: foodexpress-app
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongo
+    restart: always
+    environment:
+      - mongodb+srv://foodexpressuser:3ivt95XPA98BqvuZ@cluster0.2klucnm.mongodb.net/?appName=Cluster0
+      - MONGO_DB_NAME=foodexpress
+
+  mongo:
+    image: mongo:5.0  # Official MongoDB image
+    container_name: foodexpress-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    environment:
+      - MONGO_INITDB_DATABASE=foodexpress
+
+volumes:
+  mongo-data:
